@@ -199,7 +199,7 @@ footer{background:var(--black);padding:1.5rem 2rem}
   <div class="hero-glow hg3"></div>
   <div class="hero-wrap">
     <div class="hero-question">
-      <span data-es="¿Cómo usamos la tecnología para resolver " data-en="How do we use technology to solve ">¿Cómo usamos la tecnología para resolver </span><em><span data-es="problemas reales" data-en="real problems">problemas reales</span></em><span>?</span>
+      <span data-es="¿Cómo usamos la tecnología para resolver " data-en="How can we use technology to solve ">¿Cómo usamos la tecnología para resolver </span><em><span data-es="problemas reales" data-en="real problems">problemas reales</span></em><span>?</span>
     </div>
     <div class="hero-foot">
       <p class="hero-desc">
@@ -221,19 +221,19 @@ footer{background:var(--black);padding:1.5rem 2rem}
   <div class="about-inner">
     <img src="alexia-photo.png" alt="Alexia Arteaga" class="about-photo">
     <div>
-      <div class="about-label rtext" data-es="Quién soy" data-en="Who I am">Quién soy</div>
+      <div class="about-label rtext" data-es="Quién soy" data-en="Who I Am">Quién soy</div>
       <h2 class="about-name">Alexia Arteaga <em>Mendoza</em></h2>
       <p class="about-title" data-es="Ingeniera en Innovación y Desarrollo · Tec de Monterrey" data-en="Innovation & Development Engineer · Tec de Monterrey">Ingeniera en Innovación y Desarrollo · Tec de Monterrey</p>
       <p class="about-text">
         <span data-es="Tomo problemas sin forma y los convierto en soluciones digitales que funcionan de verdad. He trabajado en ecosistemas tan distintos como el sector automotriz, la moda sostenible, la biotecnología y el entretenimiento — lo que me permite " data-en="I take shapeless problems and turn them into digital solutions that actually work. I've worked across automotive, sustainable fashion, biotech, and entertainment — which lets me ">Tomo problemas sin forma y los convierto en soluciones digitales que funcionan de verdad. He trabajado en ecosistemas tan distintos como el sector automotriz, la moda sostenible, la biotecnología y el entretenimiento — lo que me permite </span><strong><span data-es="conectar puntos que otros no ven." data-en="connect dots others don't see.">conectar puntos que otros no ven.</span></strong>
       </p>
       <p class="about-text">
-        <span data-es="Experiencia internacional en La Haya, Países Bajos. Ganadora del Premio a la Innovación Mexicana. Practicante de innovación en CLAUT, el Clúster Automotriz de Nuevo León." data-en="International experience in The Hague, Netherlands. Winner of the Mexican Innovation Award. Innovation intern at CLAUT, Nuevo León's Automotive Cluster.">Experiencia internacional en La Haya, Países Bajos. Ganadora del Premio a la Innovación Mexicana. Practicante de innovación en CLAUT, el Clúster Automotriz de Nuevo León.</span>
+        <span data-es="Experiencia internacional en La Haya, Países Bajos. Ganadora del Premio a la Innovación Mexicana." data-en="International experience in The Hague, Netherlands. Winner of the Mexican Innovation Award.">Experiencia internacional en La Haya, Países Bajos. Ganadora del Premio a la Innovación Mexicana.</span>
       </p>
       <div class="about-tags">
         <span class="about-tag">Tec de Monterrey</span>
         <span class="about-tag">The Hague University</span>
-        <span class="about-tag">CLAUT</span>
+        
         <span class="about-tag" data-es="Innovafest 2026 🏆" data-en="Innovafest 2026 🏆">Innovafest 2026 🏆</span>
         <span class="about-tag">Startup México</span>
       </div>
@@ -373,7 +373,7 @@ footer{background:var(--black);padding:1.5rem 2rem}
   <div class="contact-glow cg2"></div>
   <div class="contact-wrap">
     <div class="contact-top">
-      <h2 class="contact-q"><span data-es="¿Estás construyendo " data-en="Are you building ">¿Estás construyendo </span><em><span data-es="algo" data-en="something">algo</span></em><span>?</span></h2>
+      <h2 class="contact-q"><span data-es="¿Estás construyendo " data-en="Are You Building ">¿Estás construyendo </span><em><span data-es="algo" data-en="something">algo</span></em><span>?</span></h2>
       <div class="contact-right">
         <p class="contact-desc" data-es="Cuéntame. La primera conversación es sin costo y respondo en menos de 24 horas." data-en="Tell me about it. The first conversation is free and I reply within 24 hours.">Cuéntame. La primera conversación es sin costo y respondo en menos de 24 horas.</p>
         <ul class="contact-links">
@@ -383,12 +383,12 @@ footer{background:var(--black);padding:1.5rem 2rem}
         </ul>
       </div>
     </div>
-    <div class="contact-form">
-      <div class="fgroup"><label data-es="Nombre" data-en="Name">Nombre</label><input type="text" data-placeholder-es="Tu nombre" data-placeholder-en="Your name" placeholder="Tu nombre"></div>
-      <div class="fgroup"><label>Email</label><input type="email" placeholder="tu@email.com"></div>
+    <form class="contact-form" action="https://formspree.io/f/xgojlgqq" method="POST">
+      <div class="fgroup"><label data-es="Nombre" data-en="Name">Nombre</label><input type="text" name="nombre" data-placeholder-es="Tu nombre" data-placeholder-en="Your name" placeholder="Tu nombre" required></div>
+      <div class="fgroup"><label>Email</label><input type="email" name="email" placeholder="tu@email.com" required></div>
       <div class="fgroup full">
         <label data-es="¿En qué etapa estás?" data-en="What stage are you at?">¿En qué etapa estás?</label>
-        <select>
+        <select name="etapa">
           <option value="" data-es="Selecciona" data-en="Select">Selecciona</option>
           <option data-es="Tengo una idea pero no sé por dónde empezar" data-en="I have an idea but don't know where to start">Tengo una idea pero no sé por dónde empezar</option>
           <option data-es="Tengo un proyecto y necesito estructurarlo" data-en="I have a project and need to structure it">Tengo un proyecto y necesito estructurarlo</option>
@@ -398,9 +398,9 @@ footer{background:var(--black);padding:1.5rem 2rem}
           <option data-es="Otro" data-en="Other">Otro</option>
         </select>
       </div>
-      <div class="fgroup full"><label data-es="¿Qué estás construyendo?" data-en="What are you building?">¿Qué estás construyendo?</label><textarea data-placeholder-es="Cuéntame brevemente..." data-placeholder-en="Tell me briefly..." placeholder="Cuéntame brevemente..."></textarea></div>
-      <button class="btn-send" data-es="Enviar →" data-en="Send →">Enviar →</button>
-    </div>
+      <div class="fgroup full"><label data-es="¿Qué estás construyendo?" data-en="What are you building?">¿Qué estás construyendo?</label><textarea name="mensaje" data-placeholder-es="Cuéntame brevemente..." data-placeholder-en="Tell me briefly..." placeholder="Cuéntame brevemente..."></textarea></div>
+      <button type="submit" class="btn-send" data-es="Enviar →" data-en="Send →">Enviar →</button>
+    </form>
   </div>
 </section>
 
