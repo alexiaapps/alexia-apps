@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alexia Arteaga</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--black:#0f0f0f;--white:#fff;--gray:#888;--gray-light:#e5e5e5;--off:#f5f5f7}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;color:var(--black);background:var(--white);-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.6;overflow-x:hidden}
+
+@keyframes shift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+.rainbow-bar{height:3px;background:linear-gradient(90deg,#ff3cac,#f05a1a,#f5c842,#4ade80,#38bdf8,#a855f7,#ff3cac);background-size:300% 100%;animation:shift 5s linear infinite}
+.rtext{background:linear-gradient(90deg,#ff3cac,#f05a1a,#f5c842,#4ade80,#38bdf8,#a855f7,#ff3cac);background-size:300% 100%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shift 5s linear infinite}
+.rborder{border-image:linear-gradient(90deg,#ff3cac,#f05a1a,#f5c842,#4ade80,#38bdf8,#a855f7) 1}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(255,255,255,0.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.nav-inner{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:1rem 2rem}
+.nav-logo{font-family:'DM Serif Display',serif;font-size:1rem}
+.nav-logo span{background:linear-gradient(90deg,#ff3cac,#f05a1a,#f5c842,#4ade80,#38bdf8,#a855f7);background-size:300% 100%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shift 5s linear infinite}
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
+.nav-links a{text-decoration:none;color:var(--gray);font-size:0.85rem;transition:color 0.2s}
+.nav-links a:hover{color:var(--black)}
+.nav-cta{color:var(--white)!important;font-weight:500!important;padding:0.4rem 1.1rem;background:var(--black);border-radius:100px;transition:opacity 0.2s!important}
+.nav-cta:hover{opacity:0.8!important}
+.lang-toggle{display:flex;background:var(--off);border-radius:100px;padding:3px;border:1px solid var(--gray-light)}
+.lang-btn{font-size:0.72rem;font-weight:600;padding:0.2rem 0.6rem;border-radius:100px;border:none;background:transparent;cursor:pointer;color:var(--gray);transition:all 0.2s;font-family:'DM Sans',sans-serif}
+.lang-btn.active{background:var(--black);color:white}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:10rem 2rem 4rem;background:var(--black);position:relative;overflow:hidden}
+.hero-glow{position:absolute;border-radius:50%;filter:blur(100px);opacity:0.2;pointer-events:none;animation:float 6s ease-in-out infinite}
+.hg1{width:500px;height:500px;background:#ff3cac;top:-100px;right:-60px}
+.hg2{width:400px;height:400px;background:#f5c842;bottom:0;left:-80px;animation-delay:2s}
+.hg3{width:300px;height:300px;background:#38bdf8;top:40%;right:30%;animation-delay:4s}
+.hero-wrap{max-width:1120px;margin:0 auto;width:100%;position:relative;z-index:2}
+.hero-question{font-family:'DM Serif Display',serif;font-size:clamp(2.8rem,7.5vw,6.5rem);line-height:1.0;letter-spacing:-0.03em;max-width:16ch;margin-bottom:3rem;color:white}
+.hero-question em{font-style:italic;background:linear-gradient(90deg,#ff3cac,#f05a1a,#f5c842);background-size:200% 100%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shift 4s linear infinite}
+.hero-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,0.1);padding-top:2rem}
+.hero-desc{font-size:1rem;color:rgba(255,255,255,0.55);line-height:1.75;font-weight:300;max-width:40ch}
+.hero-desc strong{color:white;font-weight:500}
+.hero-actions{display:flex;gap:0.75rem;flex-shrink:0}
+.btn-grad{display:inline-block;background:linear-gradient(90deg,#ff3cac,#f05a1a,#f5c842);background-size:200% 100%;animation:shift 4s linear infinite;color:white;padding:0.8rem 1.8rem;border-radius:100px;text-decoration:none;font-size:0.88rem;font-weight:500;transition:transform 0.15s}
+.btn-grad:hover{transform:translateY(-2px)}
+.btn-ghost-w{display:inline-block;color:rgba(255,255,255,0.6);padding:0.8rem 1.8rem;border-radius:100px;border:1px solid rgba(255,255,255,0.15);text-decoration:none;font-size:0.88rem;transition:border-color 0.2s,color 0.2s,transform 0.15s}
+.btn-ghost-w:hover{border-color:rgba(255,255,255,0.5);color:white;transform:translateY(-2px)}
+
+/* ABOUT */
+#about{position:relative;padding:6rem 2rem;background:var(--white);overflow:hidden}
+.about-glow{position:absolute;border-radius:50%;filter:blur(120px);opacity:0.12;pointer-events:none}
+.ag1{width:400px;height:400px;background:#a855f7;top:-100px;left:-100px}
+.ag2{width:350px;height:350px;background:#4ade80;bottom:-80px;right:-80px}
+.about-inner{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:380px 1fr;gap:5rem;align-items:center;position:relative;z-index:2}
+.about-photo{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;border:3px solid transparent;background-origin:border-box;background-clip:padding-box,border-box;background-image:linear-gradient(white,white),linear-gradient(135deg,#ff3cac,#f05a1a,#f5c842,#4ade80,#38bdf8,#a855f7)}
+.about-label{font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:1rem}
+.about-name{font-family:'DM Serif Display',serif;font-size:clamp(2rem,3.5vw,3rem);line-height:1.1;letter-spacing:-0.02em;margin-bottom:0.5rem}
+.about-name em{font-style:italic}
+.about-title{font-size:0.9rem;color:var(--gray);margin-bottom:2rem}
+.about-text{font-size:0.95rem;color:#555;line-height:1.85;font-weight:300;margin-bottom:1.25rem}
+.about-text strong{color:var(--black);font-weight:500}
+.about-tags{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1.5rem}
+.about-tag{font-size:0.75rem;font-weight:500;padding:0.3rem 0.8rem;border-radius:100px;border:1px solid var(--gray-light);color:var(--gray);transition:all 0.2s}
+.about-tag:hover{border-color:#f05a1a;color:#f05a1a}
+
+/* WORK GRID */
+#work{background:var(--off);padding:5rem 2rem 2rem}
+.work-wrap{max-width:1120px;margin:0 auto}
+.work-label{font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.5rem}
+.work-heading{font-family:'DM Serif Display',serif;font-size:clamp(2rem,3.5vw,3rem);letter-spacing:-0.02em;margin-bottom:2.5rem}
+.work-heading em{font-style:italic}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:2rem}
+
+/* CARDS */
+.card{border-radius:20px;overflow:hidden;display:flex;flex-direction:column;background:var(--white);transition:transform 0.3s,box-shadow 0.3s}
+.card:hover{transform:scale(0.985);box-shadow:0 20px 60px rgba(0,0,0,0.08)}
+.card-full{grid-column:1/-1}
+
+.card-top{padding:2.25rem 2.25rem 0}
+.card-tag{font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray);margin-bottom:0.6rem}
+.card-title{font-family:'DM Serif Display',serif;font-size:clamp(1.5rem,2.2vw,2rem);line-height:1.12;letter-spacing:-0.02em;margin-bottom:0.5rem}
+.card-title em{font-style:italic}
+.card-sub{font-size:0.85rem;color:#666;line-height:1.65;font-weight:300;max-width:42ch}
+.card-results{list-style:none;display:flex;flex-direction:column;gap:0.25rem;margin-top:0.8rem}
+.card-results li{font-size:0.78rem;color:var(--gray);display:flex;gap:0.5rem;align-items:flex-start}
+.card-results li::before{content:'→';font-weight:500;color:var(--black);flex-shrink:0}
+
+.card-visual{flex:1;display:flex;align-items:flex-end;justify-content:center;padding:1.5rem 2rem;min-height:260px;position:relative;overflow:hidden}
+.card-visual img{max-width:100%;max-height:280px;object-fit:contain;display:block;margin:0 auto}
+.card-visual svg{width:100%;max-width:320px;height:auto}
+.card-visual-wide img{max-height:340px}
+
+/* Full width card layout */
+.card-full .card-inner{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.card-full .card-top{padding:2.25rem 2.25rem 2.25rem}
+.card-full .card-visual{padding:1.5rem 2rem;align-items:center}
+
+/* SERVICES */
+#services{background:var(--black);padding:6rem 2rem;position:relative;overflow:hidden}
+.svc-glow{position:absolute;border-radius:50%;filter:blur(100px);opacity:0.15;pointer-events:none}
+.sg1{width:400px;height:400px;background:#ff3cac;top:-80px;left:-80px}
+.sg2{width:300px;height:300px;background:#38bdf8;bottom:-60px;right:-60px}
+.svc-wrap{max-width:1120px;margin:0 auto;position:relative;z-index:2}
+.svc-head{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-bottom:4rem;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:3rem;align-items:end}
+.svc-title{font-family:'DM Serif Display',serif;font-size:clamp(2rem,3.5vw,3rem);line-height:1.1;letter-spacing:-0.025em;color:white}
+.svc-title em{font-style:italic;background:linear-gradient(90deg,#ff3cac,#f05a1a,#f5c842);background-size:200% 100%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shift 4s linear infinite}
+.svc-desc{font-size:0.95rem;color:rgba(255,255,255,0.4);line-height:1.8;font-weight:300}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.06);border-radius:16px;overflow:hidden}
+.svc-item{padding:2rem;background:rgba(255,255,255,0.02);transition:background 0.2s}
+.svc-item:hover{background:rgba(255,255,255,0.06)}
+.svc-num{font-family:'DM Serif Display',serif;font-size:1.2rem;margin-bottom:1rem;background:linear-gradient(90deg,#ff3cac,#f05a1a,#f5c842,#4ade80,#38bdf8,#a855f7);background-size:300% 100%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shift 5s linear infinite;opacity:0.5}
+.svc-item h3{font-size:0.92rem;font-weight:500;margin-bottom:0.4rem;color:white}
+.svc-item p{font-size:0.8rem;color:rgba(255,255,255,0.35);line-height:1.7}
+
+/* CONTACT */
+#contact{padding:7rem 2rem;position:relative;overflow:hidden;background:var(--white)}
+.contact-glow{position:absolute;border-radius:50%;filter:blur(120px);opacity:0.12;pointer-events:none}
+.cg1{width:500px;height:500px;background:#f5c842;top:-100px;right:-100px}
+.cg2{width:400px;height:400px;background:#a855f7;bottom:-80px;left:-80px}
+.contact-wrap{max-width:1120px;margin:0 auto;position:relative;z-index:2}
+.contact-top{display:grid;grid-template-columns:1fr 1fr;gap:6rem;margin-bottom:5rem;padding-bottom:5rem;border-bottom:1px solid var(--gray-light)}
+.contact-q{font-family:'DM Serif Display',serif;font-size:clamp(2.2rem,4vw,3.5rem);line-height:1.08;letter-spacing:-0.025em}
+.contact-q em{font-style:italic;background:linear-gradient(90deg,#ff3cac,#f05a1a,#f5c842);background-size:200% 100%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shift 4s linear infinite}
+.contact-right{padding-top:0.5rem}
+.contact-desc{font-size:0.95rem;color:var(--gray);line-height:1.8;font-weight:300;margin-bottom:2.5rem}
+.contact-links{list-style:none;display:flex;flex-direction:column;gap:0.6rem}
+.contact-links a{display:inline-flex;align-items:center;gap:0.6rem;text-decoration:none;color:var(--gray);font-size:0.88rem;transition:color 0.2s}
+.contact-links a:hover{color:var(--black)}
+.contact-links a::before{content:'→';opacity:0.3}
+.contact-form{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.fgroup{display:flex;flex-direction:column;gap:0.3rem}
+.fgroup.full{grid-column:1/-1}
+.fgroup label{font-size:0.7rem;color:var(--gray);letter-spacing:0.1em;text-transform:uppercase}
+.fgroup input,.fgroup textarea,.fgroup select{background:var(--off);border:1px solid var(--gray-light);border-radius:8px;padding:0.7rem 0.9rem;font-family:'DM Sans',sans-serif;font-size:0.88rem;color:var(--black);outline:none;transition:border-color 0.2s;-webkit-appearance:none}
+.fgroup input::placeholder,.fgroup textarea::placeholder{color:#bbb}
+.fgroup input:focus,.fgroup textarea:focus,.fgroup select:focus{border-color:#f05a1a}
+.fgroup textarea{resize:vertical;min-height:100px}
+.btn-send{grid-column:1/-1;background:linear-gradient(90deg,#ff3cac,#f05a1a,#f5c842);background-size:200% 100%;animation:shift 4s linear infinite;color:white;border:none;border-radius:100px;padding:0.85rem;font-family:'DM Sans',sans-serif;font-size:0.9rem;font-weight:500;cursor:pointer;transition:transform 0.15s}
+.btn-send:hover{transform:translateY(-1px)}
+
+footer{background:var(--black);padding:1.5rem 2rem}
+.footer-inner{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.footer-name{font-family:'DM Serif Display',serif;font-size:0.88rem;color:rgba(255,255,255,0.2)}
+.footer-copy{font-size:0.75rem;color:rgba(255,255,255,0.15)}
+
+@media(max-width:800px){
+  .nav-links li:not(:last-child):not(:nth-last-child(2)){display:none}
+  .nav-inner{padding:1rem 1.25rem}
+  #hero{padding:8rem 1.25rem 3rem}
+  .hero-question{font-size:2.5rem}
+  .hero-foot{flex-direction:column;align-items:flex-start}
+  .about-inner{grid-template-columns:1fr;gap:2.5rem}
+  .about-photo{max-width:320px}
+  #work{padding:4rem 1rem 1rem}
+  .grid{grid-template-columns:1fr;gap:10px}
+  .card-full{grid-column:1}
+  .card-full .card-inner{grid-template-columns:1fr}
+  .card-visual{min-height:200px}
+  .svc-head{grid-template-columns:1fr;gap:1.5rem}
+  .svc-grid{grid-template-columns:1fr}
+  .contact-top{grid-template-columns:1fr;gap:2.5rem}
+  .contact-form{grid-template-columns:1fr}
+  #services,#contact{padding:4rem 1.25rem}
+}
+</style>
+</head>
+<body>
+
+<div class="rainbow-bar"></div>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo"><span>Alexia Arteaga</span></div>
+    <ul class="nav-links">
+      <li><a href="#work" data-es="Proyectos" data-en="Projects">Proyectos</a></li>
+      <li><a href="#services" data-es="Servicios" data-en="Services">Servicios</a></li>
+      <li><a href="#contact" class="nav-cta" data-es="Hablemos" data-en="Let's talk">Hablemos</a></li>
+      <li>
+        <div class="lang-toggle">
+          <button class="lang-btn active" onclick="setLang('es')">ES</button>
+          <button class="lang-btn" onclick="setLang('en')">EN</button>
+        </div>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-glow hg1"></div>
+  <div class="hero-glow hg2"></div>
+  <div class="hero-glow hg3"></div>
+  <div class="hero-wrap">
+    <div class="hero-question">
+      <span data-es="¿Cómo usamos la tecnología para resolver " data-en="How do we use technology to solve ">¿Cómo usamos la tecnología para resolver </span><em><span data-es="problemas reales" data-en="real problems">problemas reales</span></em><span>?</span>
+    </div>
+    <div class="hero-foot">
+      <p class="hero-desc">
+        <span data-es="Identifico lo que falta. Lo construyo. Lo presento." data-en="I find what's missing. I build it. I present it.">Identifico lo que falta. Lo construyo. Lo presento.</span><br>
+        <strong><span data-es="Desde productos, servicios y experiencias." data-en="Through products, services, and experiences.">Desde productos, servicios y experiencias.</span></strong>
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-grad" data-es="Hablemos →" data-en="Let's talk →">Hablemos →</a>
+        <a href="#work" class="btn-ghost-w" data-es="Ver proyectos" data-en="See projects">Ver proyectos</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-glow ag1"></div>
+  <div class="about-glow ag2"></div>
+  <div class="about-inner">
+    <img src="alexia-photo.png" alt="Alexia Arteaga" class="about-photo">
+    <div>
+      <div class="about-label rtext" data-es="Quién soy" data-en="Who I am">Quién soy</div>
+      <h2 class="about-name">Alexia Arteaga <em>Mendoza</em></h2>
+      <p class="about-title" data-es="Ingeniera en Innovación y Desarrollo · Tec de Monterrey" data-en="Innovation & Development Engineer · Tec de Monterrey">Ingeniera en Innovación y Desarrollo · Tec de Monterrey</p>
+      <p class="about-text">
+        <span data-es="Tomo problemas sin forma y los convierto en soluciones digitales que funcionan de verdad. He trabajado en ecosistemas tan distintos como el sector automotriz, la moda sostenible, la biotecnología y el entretenimiento — lo que me permite " data-en="I take shapeless problems and turn them into digital solutions that actually work. I've worked across automotive, sustainable fashion, biotech, and entertainment — which lets me ">Tomo problemas sin forma y los convierto en soluciones digitales que funcionan de verdad. He trabajado en ecosistemas tan distintos como el sector automotriz, la moda sostenible, la biotecnología y el entretenimiento — lo que me permite </span><strong><span data-es="conectar puntos que otros no ven." data-en="connect dots others don't see.">conectar puntos que otros no ven.</span></strong>
+      </p>
+      <p class="about-text">
+        <span data-es="Experiencia internacional en La Haya, Países Bajos. Ganadora del Premio a la Innovación Mexicana. Practicante de innovación en CLAUT, el Clúster Automotriz de Nuevo León." data-en="International experience in The Hague, Netherlands. Winner of the Mexican Innovation Award. Innovation intern at CLAUT, Nuevo León's Automotive Cluster.">Experiencia internacional en La Haya, Países Bajos. Ganadora del Premio a la Innovación Mexicana. Practicante de innovación en CLAUT, el Clúster Automotriz de Nuevo León.</span>
+      </p>
+      <div class="about-tags">
+        <span class="about-tag">Tec de Monterrey</span>
+        <span class="about-tag">The Hague University</span>
+        <span class="about-tag">CLAUT</span>
+        <span class="about-tag" data-es="Innovafest 2026 🏆" data-en="Innovafest 2026 🏆">Innovafest 2026 🏆</span>
+        <span class="about-tag">Startup México</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="work-wrap">
+    <div class="work-label rtext" data-es="Lo que he construido" data-en="What I've built">Lo que he construido</div>
+    <h2 class="work-heading"><span data-es="Cada proyecto empieza con un problema. " data-en="Every project starts with a problem. ">Cada proyecto empieza con un problema. </span><em><span data-es="Así es como los resuelvo." data-en="Here's how I solve them.">Así es como los resuelvo.</span></em></h2>
+
+    <div class="grid">
+
+      <!-- HEBRA -->
+      <div class="card">
+        <div class="card-top">
+          <div class="card-tag" data-es="Startup · ODS 12: Producción y consumo responsable" data-en="Startup · SDG 12: Responsible consumption & production">Startup · ODS 12: Producción y consumo responsable</div>
+          <h3 class="card-title"><em><span data-es="De problema ambiental a MVP premiado" data-en="From environmental problem to award-winning MVP">De problema ambiental a MVP premiado</span></em></h3>
+          <p class="card-sub" data-es="El mundo tira más ropa de la que usa. Diseñé un sistema de trueque con tokens, evaluación de prendas y lógica circular — desde cero." data-en="The world throws away more clothes than it wears. I designed a barter system with tokens, garment evaluation, and circular logic — from scratch.">El mundo tira más ropa de la que usa. Diseñé un sistema de trueque con tokens, evaluación de prendas y lógica circular — desde cero.</p>
+          <ul class="card-results">
+            <li data-es="🏆 Premio a la Innovación Mexicana · Innovafest 2026" data-en="🏆 Mexican Innovation Award · Innovafest 2026">🏆 Premio a la Innovación Mexicana · Innovafest 2026</li>
+            <li data-es="Grant Startup México" data-en="Startup México grant">Grant Startup México</li>
+          </ul>
+        </div>
+        <div class="card-visual">
+          <img src="img-hebra.png" alt="Hebra logo">
+        </div>
+      </div>
+
+      <!-- GEMAS -->
+      <div class="card">
+        <div class="card-top">
+          <div class="card-tag" data-es="Producto digital · En desarrollo" data-en="Digital product · In development">Producto digital · En desarrollo</div>
+          <h3 class="card-title"><em><span data-es="De juego familiar a producto digital" data-en="From family game to digital product">De juego familiar a producto digital</span></em></h3>
+          <p class="card-sub" data-es="Un juego pintado a mano sobre metas. Lo convertí en una app de hábitos con gamificación, accountability social y validación por IA." data-en="A hand-painted game about goals. I turned it into a habit app with gamification, social accountability, and AI validation.">Un juego pintado a mano sobre metas. Lo convertí en una app de hábitos con gamificación, accountability social y validación por IA.</p>
+          <ul class="card-results">
+            <li data-es="60% conversión en lista de espera fría" data-en="60% cold waitlist conversion">60% conversión en lista de espera fría</li>
+            <li data-es="En desarrollo activo" data-en="Active development">En desarrollo activo</li>
+          </ul>
+        </div>
+        <div class="card-visual">
+          <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="gg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#a855f7" stop-opacity="0.7"/><stop offset="50%" stop-color="#ff3cac" stop-opacity="0.5"/><stop offset="100%" stop-color="#f5c842" stop-opacity="0.7"/></linearGradient></defs>
+            <polygon points="160,20 190,80 255,80 202,118 222,180 160,145 98,180 118,118 65,80 130,80" fill="none" stroke="url(#gg)" stroke-width="2" opacity="0.6"/>
+            <polygon points="160,50 178,90 220,90 187,112 200,150 160,130 120,150 133,112 100,90 142,90" fill="none" stroke="url(#gg)" stroke-width="1.2" opacity="0.35"/>
+            <circle cx="160" cy="105" r="4" fill="#a855f7" opacity="0.5"/>
+            <text x="160" y="210" text-anchor="middle" fill="#ccc" font-family="DM Serif Display" font-size="12" font-style="italic">GEMAS</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- BIOCAPTURE -->
+      <div class="card">
+        <div class="card-top">
+          <div class="card-tag" data-es="Biotecnología · Pitch & estrategia" data-en="Biotech · Pitch & strategy">Biotecnología · Pitch & estrategia</div>
+          <h3 class="card-title"><em><span data-es="De tecnología invisible a inversión real" data-en="From invisible technology to real investment">De tecnología invisible a inversión real</span></em></h3>
+          <p class="card-sub" data-es="Tenían un biorreactor brillante pero no podían cuantificar su impacto ni definir cómo ganar dinero. Hice el storytelling, el modelo y el pitch." data-en="They had a brilliant bioreactor but couldn't quantify impact or define revenue. I did the storytelling, model, and pitch.">Tenían un biorreactor brillante pero no podían cuantificar su impacto ni definir cómo ganar dinero. Hice el storytelling, el modelo y el pitch.</p>
+          <ul class="card-results">
+            <li data-es="$250,000 MXN de inversión · Innovafest" data-en="$250,000 MXN investment · Innovafest">$250,000 MXN de inversión · Innovafest</li>
+            <li data-es="$1.27M MXN solicitados · FONLIN 2026" data-en="$1.27M MXN submitted · FONLIN 2026">$1.27M MXN solicitados · FONLIN 2026</li>
+          </ul>
+        </div>
+        <div class="card-visual">
+          <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#38bdf8" stop-opacity="0.6"/><stop offset="50%" stop-color="#4ade80" stop-opacity="0.5"/><stop offset="100%" stop-color="#a855f7" stop-opacity="0.4"/></linearGradient></defs>
+            <ellipse cx="160" cy="105" rx="100" ry="75" fill="none" stroke="url(#bg)" stroke-width="1.5" opacity="0.5"/>
+            <ellipse cx="160" cy="105" rx="65" ry="48" fill="none" stroke="#4ade80" stroke-width="1" opacity="0.35"/>
+            <ellipse cx="160" cy="105" rx="30" ry="22" fill="none" stroke="#38bdf8" stroke-width="0.8" opacity="0.3"/>
+            <circle cx="120" cy="80" r="5" fill="#4ade80" opacity="0.2"/><circle cx="200" cy="120" r="4" fill="#38bdf8" opacity="0.2"/>
+            <circle cx="145" cy="135" r="3" fill="#a855f7" opacity="0.2"/><circle cx="185" cy="78" r="3.5" fill="#4ade80" opacity="0.15"/>
+            <text x="160" y="210" text-anchor="middle" fill="#ccc" font-family="DM Serif Display" font-size="12" font-style="italic">BioCapture</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- RH PLATFORM -->
+      <div class="card">
+        <div class="card-top">
+          <div class="card-tag" data-es="Plataforma digital · IA" data-en="Digital platform · AI">Plataforma digital · IA</div>
+          <h3 class="card-title"><em><span data-es="De problema interno a plataforma inteligente" data-en="From internal problem to smart platform">De problema interno a plataforma inteligente</span></em></h3>
+          <p class="card-sub" data-es="Equipos de RH ahogados en mensajes por todos lados. Diseñé una plataforma que centraliza canales, clasifica con IA y enruta automáticamente." data-en="HR teams drowning in messages everywhere. I designed a platform that centralizes channels, classifies with AI, and auto-routes.">Equipos de RH ahogados en mensajes por todos lados. Diseñé una plataforma que centraliza canales, clasifica con IA y enruta automáticamente.</p>
+          <ul class="card-results">
+            <li data-es="Make · WhatsApp API · IA · Automatización" data-en="Make · WhatsApp API · AI · Automation">Make · WhatsApp API · IA · Automatización</li>
+          </ul>
+        </div>
+        <div class="card-visual" style="background:#faf8f6;border-radius:0 0 20px 20px;padding:1rem;">
+          <img src="img-rh.png" alt="Help Center RH Dashboard" style="border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,0.08);max-height:240px;">
+        </div>
+      </div>
+
+      <!-- DOS EQUIS - FULL -->
+      <div class="card card-full" style="background:#f0f0f0;">
+        <div class="card-inner">
+          <div class="card-top" style="display:flex;flex-direction:column;justify-content:center;padding:2.5rem;">
+            <div class="card-tag" data-es="Experiencia · UX · 1er lugar" data-en="Experience · UX · 1st place">Experiencia · UX · 1er lugar</div>
+            <h3 class="card-title"><em><span data-es="De perfil de cliente a experiencia inmersiva con tecnología" data-en="From client profile to immersive tech experience">De perfil de cliente a experiencia inmersiva con tecnología</span></em></h3>
+            <p class="card-sub" data-es="Diseñé un stand experiencial con avatares IA, máquinas arcade y storytelling de viaje en el tiempo. Gestión completa: diseño 3D, presupuesto y cliente." data-en="I designed an experiential stand with AI avatars, arcade machines, and time-travel storytelling. Full management: 3D design, budget, and client.">Diseñé un stand experiencial con avatares IA, máquinas arcade y storytelling de viaje en el tiempo. Gestión completa: diseño 3D, presupuesto y cliente.</p>
+            <ul class="card-results">
+              <li data-es="1er lugar entre 10 proyectos · Festival CCXP" data-en="1st place out of 10 · CCXP Festival">1er lugar entre 10 proyectos · Festival CCXP</li>
+            </ul>
+          </div>
+          <div class="card-visual card-visual-wide" style="padding:1.5rem;">
+            <img src="img-equis1.png" alt="Timeless Paradise Stand" style="max-height:340px;border-radius:12px;">
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="svc-glow sg1"></div>
+  <div class="svc-glow sg2"></div>
+  <div class="svc-wrap">
+    <div class="svc-head">
+      <h2 class="svc-title"><span data-es="Lo que puedo hacer por tu " data-en="What I can do for your ">Lo que puedo hacer por tu </span><em><span data-es="proyecto" data-en="project">proyecto</span></em></h2>
+      <p class="svc-desc" data-es="No solo asesoro — entro, entiendo el problema de raíz y propongo la solución que nadie había visto. Casi siempre digital. Siempre accionable." data-en="I don't just advise — I step in, understand the root problem, and propose the solution nobody had seen. Almost always digital. Always actionable.">No solo asesoro — entro, entiendo el problema de raíz y propongo la solución que nadie había visto. Casi siempre digital. Siempre accionable.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-item"><div class="svc-num">01</div><h3 data-es="Diagnóstico de innovación" data-en="Innovation diagnosis">Diagnóstico de innovación</h3><p data-es="Identifico el problema de raíz, el diferencial real y las oportunidades de digitalización que no habías visto." data-en="I identify the root problem, real differentiator, and digitization opportunities you hadn't seen.">Identifico el problema de raíz, el diferencial real y las oportunidades de digitalización que no habías visto.</p></div>
+      <div class="svc-item"><div class="svc-num">02</div><h3 data-es="Diseño de solución y prototipo" data-en="Solution design & prototype">Diseño de solución y prototipo</h3><p data-es="De idea vaga a concepto estructurado con modelo de negocio y prototipo funcional." data-en="From vague idea to structured concept with business model and functional prototype.">De idea vaga a concepto estructurado con modelo de negocio y prototipo funcional.</p></div>
+      <div class="svc-item"><div class="svc-num">03</div><h3 data-es="Narrativa y storytelling" data-en="Narrative & storytelling">Narrativa y storytelling</h3><p data-es="Encuentro el ángulo que conecta, define el impacto y hace que la gente entienda por qué importa." data-en="I find the angle that connects, defines impact, and makes people understand why it matters.">Encuentro el ángulo que conecta, define el impacto y hace que la gente entienda por qué importa.</p></div>
+      <div class="svc-item"><div class="svc-num">04</div><h3 data-es="Pitch deck y video pitch" data-en="Pitch deck & video">Pitch deck y video pitch</h3><p data-es="Decks y videos para competencias, inversionistas o aceleradoras. Con criterio técnico y narrativa clara." data-en="Decks and videos for competitions, investors, or accelerators. Technical rigor, clear narrative.">Decks y videos para competencias, inversionistas o aceleradoras. Con criterio técnico y narrativa clara.</p></div>
+      <div class="svc-item"><div class="svc-num">05</div><h3 data-es="Asesoría a PyMEs" data-en="SME advisory">Asesoría a PyMEs</h3><p data-es="Para negocios que quieren competir en convocatorias de innovación o digitalizar su operación." data-en="For businesses wanting to compete in innovation calls or digitize operations.">Para negocios que quieren competir en convocatorias de innovación o digitalizar su operación.</p></div>
+      <div class="svc-item"><div class="svc-num">06</div><h3 data-es="Soluciones computacionales" data-en="Computational solutions">Soluciones computacionales</h3><p data-es="Automatizaciones y flujos con IA (Make, Airtable, Claude, GPT) para que tu operación funcione sola." data-en="Automations and AI workflows (Make, Airtable, Claude, GPT) so your operation runs itself.">Automatizaciones y flujos con IA (Make, Airtable, Claude, GPT) para que tu operación funcione sola.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-glow cg1"></div>
+  <div class="contact-glow cg2"></div>
+  <div class="contact-wrap">
+    <div class="contact-top">
+      <h2 class="contact-q"><span data-es="¿Estás construyendo " data-en="Are you building ">¿Estás construyendo </span><em><span data-es="algo" data-en="something">algo</span></em><span>?</span></h2>
+      <div class="contact-right">
+        <p class="contact-desc" data-es="Cuéntame. La primera conversación es sin costo y respondo en menos de 24 horas." data-en="Tell me about it. The first conversation is free and I reply within 24 hours.">Cuéntame. La primera conversación es sin costo y respondo en menos de 24 horas.</p>
+        <ul class="contact-links">
+          <li><a href="mailto:alexiaarteaga2003@gmail.com">alexiaarteaga2003@gmail.com</a></li>
+          <li><a href="https://wa.me/525525637942">WhatsApp</a></li>
+          <li><a href="https://linkedin.com/in/alexia-arteaga" target="_blank">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="fgroup"><label data-es="Nombre" data-en="Name">Nombre</label><input type="text" data-placeholder-es="Tu nombre" data-placeholder-en="Your name" placeholder="Tu nombre"></div>
+      <div class="fgroup"><label>Email</label><input type="email" placeholder="tu@email.com"></div>
+      <div class="fgroup full">
+        <label data-es="¿En qué etapa estás?" data-en="What stage are you at?">¿En qué etapa estás?</label>
+        <select>
+          <option value="" data-es="Selecciona" data-en="Select">Selecciona</option>
+          <option data-es="Tengo una idea pero no sé por dónde empezar" data-en="I have an idea but don't know where to start">Tengo una idea pero no sé por dónde empezar</option>
+          <option data-es="Tengo un proyecto y necesito estructurarlo" data-en="I have a project and need to structure it">Tengo un proyecto y necesito estructurarlo</option>
+          <option data-es="Necesito pitch deck o video pitch" data-en="I need a pitch deck or pitch video">Necesito pitch deck o video pitch</option>
+          <option data-es="Tengo un negocio y quiero innovar o digitalizar" data-en="I have a business and want to innovate or digitize">Tengo un negocio y quiero innovar o digitalizar</option>
+          <option data-es="Quiero competir en una convocatoria" data-en="I want to compete in a grant or competition">Quiero competir en una convocatoria</option>
+          <option data-es="Otro" data-en="Other">Otro</option>
+        </select>
+      </div>
+      <div class="fgroup full"><label data-es="¿Qué estás construyendo?" data-en="What are you building?">¿Qué estás construyendo?</label><textarea data-placeholder-es="Cuéntame brevemente..." data-placeholder-en="Tell me briefly..." placeholder="Cuéntame brevemente..."></textarea></div>
+      <button class="btn-send" data-es="Enviar →" data-en="Send →">Enviar →</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <span class="footer-name">Alexia Arteaga</span>
+    <span class="footer-copy">© 2026 · Monterrey, México</span>
+  </div>
+</footer>
+
+<script>
+let currentLang='es';
+function setLang(lang){
+  currentLang=lang;
+  document.documentElement.lang=lang;
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.textContent.toLowerCase()===lang));
+  document.querySelectorAll('[data-es]').forEach(el=>{const t=el.getAttribute('data-'+lang);if(t)el.textContent=t;});
+  document.querySelectorAll('[data-placeholder-es]').forEach(el=>{const p=el.getAttribute('data-placeholder-'+lang);if(p)el.placeholder=p;});
+  document.querySelectorAll('select option[data-es]').forEach(o=>{const t=o.getAttribute('data-'+lang);if(t)o.textContent=t;});
+}
+</script>
+
+</body>
+</html>
